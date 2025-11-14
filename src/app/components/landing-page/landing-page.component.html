@@ -1,0 +1,421 @@
+<!-- Header -->
+<header class="header">
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-text">Galeteria Expresso</span>
+    </div>
+
+    <div class="nav-links" [class.active]="menuOpen">
+      <a href="#inicio" (click)="closeMenu()">Início</a>
+      <a href="#cardapio" (click)="closeMenu()">Cardápio</a>
+      <a href="#self-service" (click)="closeMenu()">Self-Service</a>
+      <a href="#localizacao" (click)="closeMenu()">Localização</a>
+      <a href="#contato" (click)="closeMenu()">Contato</a>
+    </div>
+
+    <button class="btn-pedido" (click)="scrollToCarrinho()" *ngIf="carrinho.length > 0">
+      <span>🛒</span> Carrinho ({{ getTotalItens() }})
+    </button>
+    <button class="btn-pedido" (click)="contatoRapido()" *ngIf="carrinho.length === 0">
+      <span>🛒</span> Fazer Pedido
+    </button>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="inicio" class="hero">
+  <div class="hero-content">
+    <div class="hero-text scroll-animate">
+      <h1 class="hero-title">
+        O Melhor<br>
+        <span class="highlight">Galeto Assado</span><br>
+        de Aracaju
+      </h1>
+      <p class="hero-subtitle">
+        Galeto assado na brasa com tempero especial + Self-Service com comida caseira de verdade!
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary" (click)="contatoRapido()">
+          <span>📲</span> Peça Agora
+        </button>
+        <a href="#cardapio" class="btn-secondary">
+          <span>📖</span> Ver Cardápio
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Anos de Tradição</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Pedidos/Mês</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">Avaliação</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image scroll-animate">
+      <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&h=600&fit=crop" alt="Galeto Assado">
+      <div class="hero-badge">
+        <span class="badge-icon">🔥</span>
+        <div class="badge-text">
+          <strong>Assado na Brasa</strong>
+          <small>Tempero Especial</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Destaques -->
+<section class="destaques">
+  <div class="container">
+    <h2 class="section-title scroll-animate">⭐ Nossos Destaques</h2>
+    <div class="destaques-grid">
+      <div class="destaque-card scroll-animate" *ngFor="let produto of getProdutosDestaque()">
+        <div class="destaque-image">
+          <img [src]="produto.image" [alt]="produto.nome">
+          <span class="destaque-badge">⭐ Destaque</span>
+        </div>
+        <div class="destaque-content">
+          <h3>{{ produto.nome }}</h3>
+          <p>{{ produto.descricao }}</p>
+          <div class="destaque-footer">
+            <span class="preco">{{ produto.preco }}</span>
+            <button class="btn-add" (click)="adicionarAoCarrinho(produto)">
+              <span>🛒</span> Adicionar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Self-Service -->
+<section id="self-service" class="self-service">
+  <div class="container">
+    <div class="self-service-content">
+      <div class="self-service-image scroll-animate">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&h=500&fit=crop" alt="Self-Service">
+      </div>
+      <div class="self-service-text scroll-animate">
+        <span class="badge">🍴 Self-Service</span>
+        <h2>Comida Caseira<br>de Verdade!</h2>
+        <p class="self-service-desc">
+          Nosso self-service oferece uma grande variedade de pratos quentinhos e frescos, 
+          preparados diariamente com ingredientes selecionados. Venha se servir à vontade!
+        </p>
+        <div class="self-service-features">
+          <div class="feature">
+            <span class="feature-icon">✔️</span>
+            <div>
+              <strong>Variedade</strong>
+              <p>Mais de 20 opções de pratos</p>
+            </div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">✔️</span>
+            <div>
+              <strong>Frescor</strong>
+              <p>Preparado no dia</p>
+            </div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">✔️</span>
+            <div>
+              <strong>Qualidade</strong>
+              <p>Ingredientes selecionados</p>
+            </div>
+          </div>
+        </div>
+        <div class="self-service-price">
+          <div class="price-box">
+            <span class="price-label">Preço por Kg</span>
+            <span class="price-value">R$ 35,00</span>
+          </div>
+          <button class="btn-primary" (click)="pedirSelfService()">
+            <span>💬</span> Peça Informações
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cardápio Completo -->
+<section id="cardapio" class="cardapio">
+  <div class="container">
+    <h2 class="section-title scroll-animate">📖 Cardápio</h2>
+    
+    <!-- Filtros de Categoria -->
+    <div class="cardapio-filtros scroll-animate">
+      <button 
+        class="filtro-btn" 
+        [class.active]="categoriaAtiva === 'galeto'"
+        (click)="filtrarCategoria('galeto')">
+        🍗 Galetos e Frangos
+      </button>
+      <button 
+        class="filtro-btn" 
+        [class.active]="categoriaAtiva === 'acompanhamento'"
+        (click)="filtrarCategoria('acompanhamento')">
+        🥘 Acompanhamentos
+      </button>
+      <button 
+        class="filtro-btn" 
+        [class.active]="categoriaAtiva === 'bebida'"
+        (click)="filtrarCategoria('bebida')">
+        🥤 Bebidas
+      </button>
+    </div>
+
+    <!-- Produtos Filtrados -->
+    <div class="produtos-grid scroll-animate">
+      <div class="produto-card" *ngFor="let produto of getProdutosFiltrados()">
+        <div class="produto-image">
+          <img [src]="produto.image" [alt]="produto.nome">
+        </div>
+        <div class="produto-info">
+          <h4>{{ produto.nome }}</h4>
+          <p>{{ produto.descricao }}</p>
+          <div class="produto-footer">
+            <span class="preco">{{ produto.preco }}</span>
+            <button class="btn-add" (click)="adicionarAoCarrinho(produto)" title="Adicionar ao carrinho">🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Localização -->
+<section id="localizacao" class="localizacao">
+  <div class="container">
+    <h2 class="section-title scroll-animate">📍 Onde Estamos</h2>
+    <div class="localizacao-content">
+      <div class="localizacao-info scroll-animate">
+        <div class="info-card">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Endereço</strong>
+            <p>Av. Ivo do Prado, 123 - Centro<br>Aracaju - SE, 49010-000</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">☎️</span>
+          <div>
+            <strong>Telefone</strong>
+            <p>(79) 99174-4100</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🕒</span>
+          <div>
+            <strong>Horário de Funcionamento</strong>
+            <p>Seg a Sex: 11h às 15h e 18h às 23h<br>Sáb e Dom: 11h às 23h</p>
+          </div>
+        </div>
+        <button class="btn-primary" (click)="contatoRapido()">
+          <span>💬</span> Fale Conosco
+        </button>
+      </div>
+      <div class="localizacao-mapa scroll-animate">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.3174!2d-37.0762!3d-10.9162!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDU0JzU4LjMiUyAzN8KwMDQnMzQuMyJX!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+          width="100%" 
+          height="400" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato/Pedido -->
+<section id="contato" class="contato">
+  <div class="container">
+    
+    <!-- Carrinho Vazio -->
+    <div class="carrinho-vazio-state scroll-animate" *ngIf="carrinho.length === 0">
+      <div class="vazio-icon">🛒</div>
+      <h2>Seu Carrinho está Vazio</h2>
+      <p>Adicione produtos do cardápio para começar seu pedido</p>
+      <a href="#cardapio" class="btn-primary">🍗 Ver Cardápio</a>
+    </div>
+    
+    <!-- Checkout Integrado -->
+    <div class="checkout-container scroll-animate" *ngIf="carrinho.length > 0">
+      <div class="checkout-header">
+        <h2>🛒 Finalizar Pedido</h2>
+        <p>Revise seus itens e preencha os dados para entrega</p>
+      </div>
+
+      <div class="checkout-content">
+        <!-- Coluna Esquerda: Carrinho -->
+        <div class="checkout-carrinho">
+          <div class="carrinho-header">
+            <h3>📦 Seus Itens ({{ getTotalItens() }})</h3>
+            <button class="btn-limpar-mini" (click)="limparCarrinho()">🗑️ Limpar</button>
+          </div>
+          
+          <div class="carrinho-items">
+            <div class="carrinho-item" *ngFor="let item of carrinho; let i = index">
+              <img [src]="item.produto.image" [alt]="item.produto.nome">
+              <div class="item-details">
+                <h4>{{ item.produto.nome }}</h4>
+                <p class="item-preco">{{ item.produto.preco }}</p>
+              </div>
+              <div class="item-controls">
+                <div class="item-quantidade">
+                  <button (click)="diminuirQuantidade(i)" type="button">−</button>
+                  <span>{{ item.quantidade }}</span>
+                  <button (click)="aumentarQuantidade(i)" type="button">+</button>
+                </div>
+                <button class="btn-remover" (click)="removerDoCarrinho(i)" type="button" title="Remover">×</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="carrinho-total-box">
+            <div class="total-row">
+              <span>Total do Pedido</span>
+              <strong>R$ {{ getValorTotal() | number:'1.2-2':'pt-BR' }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Formulário -->
+        <div class="checkout-form">
+          <form [formGroup]="contatoForm">
+            <h3>📝 Dados para Entrega</h3>
+            
+            <div class="form-group">
+              <label for="nome">Nome Completo *</label>
+              <input 
+                type="text" 
+                id="nome" 
+                formControlName="nome"
+                placeholder="Digite seu nome"
+                [class.invalid]="contatoForm.get('nome')?.invalid && contatoForm.get('nome')?.touched">
+            </div>
+            
+            <div class="form-group">
+              <label for="telefone">Telefone/WhatsApp *</label>
+              <input 
+                type="tel" 
+                id="telefone" 
+                formControlName="telefone"
+                placeholder="(79) 99999-9999"
+                [class.invalid]="contatoForm.get('telefone')?.invalid && contatoForm.get('telefone')?.touched">
+            </div>
+            
+            <div class="form-group">
+              <label for="endereco">Endereço para Entrega *</label>
+              <input 
+                type="text" 
+                id="endereco" 
+                formControlName="endereco"
+                placeholder="Rua, número, bairro, complemento"
+                [class.invalid]="contatoForm.get('endereco')?.invalid && contatoForm.get('endereco')?.touched">
+            </div>
+            
+            <div class="form-group">
+              <label for="observacoes">Observações</label>
+              <textarea 
+                id="observacoes" 
+                formControlName="observacoes"
+                placeholder="Alguma observação sobre seu pedido?"
+                rows="3"></textarea>
+            </div>
+            
+            <button 
+              type="button" 
+              class="btn-finalizar-pedido"
+              (click)="enviarPedido()"
+              [disabled]="enviando">
+              <span *ngIf="!enviando">✅ Finalizar Pedido via WhatsApp</span>
+              <span *ngIf="enviando">⏳ Enviando...</span>
+            </button>
+            
+            <p class="form-info">✨ Você será redirecionado para o WhatsApp para confirmar o pedido</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Galeteria Expresso</h3>
+        <p>O melhor galeto assado e self-service de Aracaju desde 2014.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#self-service">Self-Service</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contato</h4>
+        <p>📞 (79) 99174-4100</p>
+        <p>📍 Av. Ivo do Prado, 123 - Centro</p>
+        <p>🕒 Seg-Sex: 11h-15h / 18h-23h</p>
+      </div>
+      <div class="footer-section">
+        <h4>Redes Sociais</h4>
+        <div class="social-links">
+          <a href="#" target="_blank">👍 Facebook</a>
+          <a href="#" target="_blank">📷 Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Galeto Expresso. Todos os direitos reservados a <strong>SENTS</strong>.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" [class.show]="mostrarToast" [class.success]="toastTipo === 'success'" 
+     [class.error]="toastTipo === 'error'" [class.warning]="toastTipo === 'warning'">
+  <div class="toast-content">
+    <span class="toast-icon" *ngIf="toastTipo === 'success'">✔️</span>
+    <span class="toast-icon" *ngIf="toastTipo === 'error'">✖️</span>
+    <span class="toast-icon" *ngIf="toastTipo === 'warning'">⚠️</span>
+    <div class="toast-text">
+      <strong>{{ toastTitulo }}</strong>
+      <p>{{ toastMensagem }}</p>
+    </div>
+  </div>
+  <button class="toast-close" (click)="fecharToast()">✕</button>
+</div>
+
+<!-- Botão Flutuante Carrinho -->
+<button class="carrinho-float" (click)="scrollToCarrinho()" title="Ver Carrinho" *ngIf="carrinho.length > 0">
+  <span class="carrinho-icon">🛒</span>
+  <span class="carrinho-badge">{{ getTotalItens() }}</span>
+</button>
+
+<!-- Botão Flutuante WhatsApp -->
+<button class="whatsapp-float" (click)="contatoRapido()" title="Peça pelo WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="white">
+    <path d="M16.002 3.2c-7.067 0-12.8 5.733-12.8 12.8 0 2.262.592 4.476 1.719 6.422l-1.83 6.677 6.845-1.795c1.862 1.012 3.965 1.546 6.067 1.546 7.067 0 12.8-5.733 12.8-12.8s-5.733-12.8-12.8-12.8zm0 23.467c-1.917 0-3.796-.516-5.454-1.494l-.391-.234-4.058 1.064 1.082-3.951-.257-.405c-1.073-1.706-1.639-3.677-1.639-5.647 0-5.891 4.776-10.667 10.667-10.667s10.667 4.776 10.667 10.667-4.776 10.667-10.667 10.667zm5.854-7.994c-.32-.16-1.898-.937-2.192-1.043-.294-.107-.508-.16-.723.16-.213.32-.827 1.043-1.014 1.257-.187.213-.373.24-.693.08-.32-.16-1.35-.498-2.571-1.586-.95-.847-1.591-1.893-1.778-2.213-.187-.32-.02-.493.14-.653.145-.143.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.723-1.744-1.003-2.387-.267-.627-.533-.547-.723-.547-.187 0-.4-.027-.613-.027s-.56.08-.853.4c-.293.32-1.12 1.097-1.12 2.667s1.147 3.093 1.307 3.307c.16.213 2.24 3.413 5.427 4.787.757.32 1.347.52 1.808.667.76.24 1.453.207 2 .127.61-.093 1.898-.773 2.165-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.613-.373z"/>
+  </svg>
+</button>

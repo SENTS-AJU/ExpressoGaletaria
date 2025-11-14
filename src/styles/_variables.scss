@@ -1,0 +1,53 @@
+// Cores Principais - Amarelo e Preto
+$primary-color: #FFD700; // Amarelo Ouro
+$secondary-color: #FFC107; // Amarelo Âmbar
+$accent-color: #FFEB3B; // Amarelo Claro
+
+// Cores Escuras
+$bg-dark: #0A0A0A; // Preto Principal
+$bg-dark-secondary: #1A1A1A; // Preto Secundário
+$bg-dark-card: #1F1F1F; // Cards
+
+// Cores de Texto
+$text-light: #FFFFFF;
+$text-gray: #B0B0B0;
+$text-dark: #0A0A0A;
+
+// Gradientes
+$gradient-primary: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+$gradient-dark: linear-gradient(135deg, $bg-dark 0%, $bg-dark-secondary 100%);
+
+// Sombras
+$shadow-small: 0 2px 8px rgba(255, 215, 0, 0.1);
+$shadow-medium: 0 4px 16px rgba(255, 215, 0, 0.15);
+$shadow-large: 0 8px 32px rgba(255, 215, 0, 0.2);
+$shadow-yellow: 0 0 20px rgba(255, 215, 0, 0.4);
+
+// Transições
+$transition-fast: all 0.3s ease;
+$transition-medium: all 0.5s ease;
+
+// Breakpoints
+$mobile: 640px;
+$tablet: 968px;
+$desktop: 1200px;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin gradient-text {
+  background: $gradient-primary;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
